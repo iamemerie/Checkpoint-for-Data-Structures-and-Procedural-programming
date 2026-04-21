@@ -1,30 +1,108 @@
-ALGORITHM DistinctElements
-VAR
-  sum: INTEGER:= 0
-  set1: ARRAY_OF type[length];
-  set2: ARRAY_OF type[length];
-BEGIN
-  FOR i FROM 0 TO set1.length-1 STEP 1  DO
-    IF (distinct(set2, set1[i])) THEN
-      sum := sum + set1[i] ;
-    END_IF 
-  END_FOR
-  FOR i FROM 0 TO set2.length-1 STEP 1  DO
-    IF (distinct(set1, set2[i])) THEN
-      sum := sum + set2[i] ;
-    END_IF 
-  END_FOR
-  write(sum)
+DATA STRUCTURES CHECKPOINT
+
+-----------------------------------------
+Problem 1 : Sum of Distinct Elements
+-----------------------------------------
+
+Set1 = [3,1,7,9]
+Set2 = [2,4,1,9,3]
+
+Algorithm Distinct_Sum
+
+sum ← 0
+
+FOR i ← 0 to 3
+    same ← 0
+
+    FOR j ← 0 to 4
+        IF Set1[i] = Set2[j] THEN
+            same ← 1
+        ENDIF
+    ENDFOR
+
+    IF same = 0 THEN
+        sum ← sum + Set1[i]
+    ENDIF
+ENDFOR
+
+
+FOR i ← 0 to 4
+    same ← 0
+
+    FOR j ← 0 to 3
+        IF Set2[i] = Set1[j] THEN
+            same ← 1
+        ENDIF
+    ENDFOR
+
+    IF same = 0 THEN
+        sum ← sum + Set2[i]
+    ENDIF
+ENDFOR
+
+PRINT sum
+distinct numbers are 7, 2 and 4 so the sum = 13
+
 END
 
-FUNCTION distinct(arr, val) : BOOLEAN
-VAR
-  
-BEGIN
-  FOR i FROM min TO arr.length-1 STEP 1 DO
-    IF (arr[i]==val) THEN
-      RETURN FAlSE ;
-    END_IF
-  END_FOR
-  RETURN TRUE ;
+
+
+-----------------------------------------
+Problem 2 : Dot Product
+-----------------------------------------
+
+Procedure dot_product(v1, v2, n, ps)
+
+ps ← 0
+
+FOR i ← 0 to n-1
+    ps ← ps + v1[i] * v2[i]
+ENDFOR
+
+EndProcedure
+
+
+
+Algorithm CheckOrthogonal
+
+INPUT n
+
+FOR k ← 1 to n
+
+    INPUT size
+
+    DECLARE v1[size]
+    DECLARE v2[size]
+
+    FOR i ← 0 to size-1
+        INPUT v1[i]
+    ENDFOR
+
+    FOR i ← 0 to size-1
+        INPUT v2[i]
+    ENDFOR
+
+    CALL dot_product(v1, v2, size, ps)
+
+    IF ps = 0 THEN
+        PRINT "Vectors are Orthogonal"
+    ELSE
+        PRINT "Vectors are Not Orthogonal"
+    ENDIF
+
+ENDFOR
+
 END
+
+  Problem 2:
+
+
+
+v1 = [1,2,3]
+v2 = [4,-2,0]
+
+dot product = (1*4) + (2*-2) + (3*0)
+dot product = 4 - 4 + 0 = 0
+
+Final result = 0
+Therefore the vectors are Orthogonal
